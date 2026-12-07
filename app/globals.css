@@ -7,8 +7,8 @@
   --line: #ddd6ca;
   --line-2: #d3cabb;
   --red: #b0262a;
-  --font-head: "Unbounded Variable", sans-serif;
-  --font-body: "Inter Variable", sans-serif;
+  --font-head: "Unbounded Variable", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans SC", "Source Han Sans SC", sans-serif;
+  --font-body: "Inter Variable", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans SC", "Source Han Sans SC", sans-serif;
 }
 
 * { box-sizing: border-box; }
@@ -45,6 +45,12 @@ button { font: inherit; }
 .logo-sub { display: block; font-family: var(--font-body); font-weight: 500; font-size: 12px; color: var(--muted); }
 .nav { display: flex; gap: 28px; font-size: 15px; font-weight: 500; }
 .nav a { text-decoration: none; }
+.header-actions { display: flex; align-items: center; gap: 12px; }
+.lang-switch { display: inline-flex; padding: 3px; border: 1px solid var(--line); border-radius: 999px; background: var(--bg); }
+.lang-switch button { min-width: 44px; height: 36px; padding: 0 12px; border: 0; border-radius: 999px; background: transparent; color: var(--muted); font-size: 14px; font-weight: 600; cursor: pointer; }
+.lang-switch button:hover { color: var(--ink); }
+.lang-switch button.on { background: var(--ink); color: var(--bg); cursor: default; }
+.lang-switch[aria-busy="true"] { opacity: 0.6; }
 .burger { display: none; width: 48px; height: 48px; border-radius: 12px; border: 1px solid var(--line); background: transparent; align-items: center; justify-content: center; cursor: pointer; }
 .mobile-menu { border-top: 1px solid var(--line); padding: 8px 20px 24px; display: flex; flex-direction: column; }
 .mobile-menu a.item { text-decoration: none; font-family: var(--font-head); font-weight: 600; font-size: 22px; padding: 14px 0; border-bottom: 1px solid #e6ded1; }
@@ -187,6 +193,12 @@ button { font: inherit; }
 @media (max-width: 900px) {
   .nav, .header .cta { display: none; }
   .burger { display: flex; }
+  .header-row { gap: 12px; }
+  .header-actions { gap: 8px; }
+}
+@media (max-width: 420px) {
+  .logo-sub { display: none; }
+  .lang-switch button { min-width: 40px; padding: 0 8px; }
 }
 @media (max-width: 1000px) {
   .hero { height: auto; }
@@ -327,3 +339,8 @@ button.pill { background: transparent; cursor: pointer; color: var(--ink); font-
 .rug-grid { grid-template-columns: repeat(6, minmax(0, 1fr)) !important; gap: 20px; }
 @media (max-width: 1100px) { .rug-grid { grid-template-columns: repeat(3, minmax(0, 1fr)) !important; } }
 @media (max-width: 640px) { .rug-grid { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; gap: 14px; } }
+
+/* Китайская версия: иероглифам нужен больший межстрочный интервал, без разрядки и капса */
+html[lang="zh-CN"] .b-hero h1, html[lang="zh-CN"] .h1, html[lang="zh-CN"] .h2 { line-height: 1.25; letter-spacing: 0; }
+html[lang="zh-CN"] .eyebrow { letter-spacing: 0.02em; }
+html[lang="zh-CN"] .lead, html[lang="zh-CN"] .article p { line-height: 1.75; }
