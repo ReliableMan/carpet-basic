@@ -1,16 +1,17 @@
 import Link from "next/link";
-import { NAV } from "@/lib/data";
+import { getI18n } from "@/lib/lang-server";
 
-export default function Footer() {
+export default async function Footer() {
+  const { t, data } = await getI18n();
   return (
     <footer className="footer">
       <div className="container footer-row">
         <div className="col">
-          <b style={{ fontFamily: "var(--font-head)" }}>[НАЗВАНИЕ]</b>
-          <span style={{ color: "var(--muted)" }}>Ковровая фабрика, [провинция], Китай</span>
+          <b style={{ fontFamily: "var(--font-head)" }}>{t.meta.brand}</b>
+          <span style={{ color: "var(--muted)" }}>{t.footer.about}</span>
         </div>
         <div className="links">
-          {NAV.map((n) => (
+          {data.NAV.map((n) => (
             <Link key={n.href} href={n.href}>{n.label}</Link>
           ))}
         </div>
@@ -19,7 +20,7 @@ export default function Footer() {
           <span style={{ color: "var(--muted)" }}>Telegram · WhatsApp · WeChat</span>
         </div>
       </div>
-      <p className="demo-note">Демо-версия сайта. Данные в [квадратных скобках] и фото ковров — примеры.</p>
+      <p className="demo-note">{t.footer.note}</p>
     </footer>
   );
 }

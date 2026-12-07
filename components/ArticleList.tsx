@@ -1,28 +1,34 @@
 "use client";
 
 import Link from "next/link";
-import { useMemo, useState } from "react";
-import { ARTICLES } from "@/lib/data";
+import { useState } from "react";
+import type { Article } from "@/lib/data";
+import { useI18n } from "./LangProvider";
 
-export default function ArticleList() {
-  const cats = useMemo(() => ["Все", ...Array.from(new Set(ARTICLES.map((a) => a.cat)))], []);
-  const [cat, setCat] = useState("Все");
-  const list = cat === "Все" ? ARTICLES : ARTICLES.filter((a) => a.cat === cat);
+export default function ArticleList({ articles }: { articles: Article[] }) {
+  const { t: { articles: t } } = useI18n();
+  const cats = Array.from(new Set(articles.map((a) => a.cat)));
+  // null — «Все»; категория хранится как индекс, чтобы фильтр переживал смену языка
+  const [catIdx, setCatIdx] = useState<number | null>(null);
+  const cat = catIdx === null ? null : cats[catIdx];
+  const list = cat ? articles.filter((a) => a.cat === cat) : articles;
   const [first, ...rest] = list;
+
+  const tabs: { idx: number | null; label: string }[] = [{ idx: null, label: t.all }, ...cats.map((c, i) => ({ idx: i, label: c }))];
 
   return (
     <>
-      <div className="pills" role="tablist" aria-label="Рубрики" style={{ marginBottom: 32 }}>
-        {cats.map((c) => (
+      <div className="pills" role="tablist" aria-label={t.rubrics} style={{ marginBottom: 32 }}>
+        {tabs.map((tab) => (
           <button
-            key={c}
+            key={tab.idx ?? "all"}
             type="button"
             role="tab"
-            aria-selected={c === cat}
-            className={"pill" + (c === cat ? " on" : "")}
-            onClick={() => setCat(c)}
+            aria-selected={tab.idx === catIdx}
+            className={"pill" + (tab.idx === catIdx ? " on" : "")}
+            onClick={() => setCatIdx(tab.idx)}
           >
-            {c}
+            {tab.label}
           </button>
         ))}
       </div>
@@ -34,7 +40,7 @@ export default function ArticleList() {
             <span className="art-cat">{first.cat}</span>
             <h2 className="h2">{first.title}</h2>
             <p className="lead">{first.excerpt}</p>
-            <span className="art-meta">{first.date} · {first.minutes} мин</span>
+            <span className="art-meta">{first.date} · {first.minutes} {t.min}</span>
           </div>
         </Link>
       )}
@@ -45,7 +51,7 @@ export default function ArticleList() {
             <div className="ph art-cover" style={{ aspectRatio: "16 / 10" }}><img src={a.cover} alt="" loading="lazy" /></div>
             <span className="art-cat">{a.cat}</span>
             <span className="t">{a.title}</span>
-            <span className="s">{a.date} · {a.minutes} мин</span>
+            <span className="s">{a.date} · {a.minutes} {t.min}</span>
           </Link>
         ))}
       </div>

@@ -4,24 +4,33 @@ import "@fontsource-variable/unbounded/index.css";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import Motion from "@/components/Motion";
+import LangProvider from "@/components/LangProvider";
+import { HTML_LANG } from "@/lib/i18n";
+import { getI18n, getLang } from "@/lib/lang-server";
 import "./globals.css";
 
-export const metadata: Metadata = {
-  title: "Ковры оптом от фабрики в Китае — [НАЗВАНИЕ]",
-  description: "Ковры оптом напрямую от производителя. Сертификаты ЕАС, доставка до склада в России.",
-  robots: { index: false, follow: false }, // демо: не индексировать
-};
+export async function generateMetadata(): Promise<Metadata> {
+  const { t } = await getI18n();
+  return {
+    title: t.meta.title,
+    description: t.meta.description,
+    robots: { index: false, follow: false }, // демо: не индексировать
+  };
+}
 
 export const viewport: Viewport = { width: "device-width", initialScale: 1, themeColor: "#f7f5f1" };
 
-export default function RootLayout({ children }: { children: React.ReactNode }) {
+export default async function RootLayout({ children }: { children: React.ReactNode }) {
+  const lang = await getLang();
   return (
-    <html lang="ru">
+    <html lang={HTML_LANG[lang]}>
       <body>
-        <Header />
-        <main>{children}</main>
-        <Footer />
-        <Motion />
+        <LangProvider lang={lang}>
+          <Header />
+          <main>{children}</main>
+          <Footer />
+          <Motion />
+        </LangProvider>
       </body>
     </html>
   );
